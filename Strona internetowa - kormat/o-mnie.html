@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>O mnie – MatLingo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand:#0052cc; --ink:#333; --bg:#f4f4f4; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+      color:var(--ink); background:var(--bg);
+      min-height:100vh; display:flex; flex-direction:column;
+    }
+    header{position:relative; background:var(--brand); color:#fff; padding:2rem 1rem; text-align:center;}
+    h1{margin:.25rem 0 0; font-size:2rem;}
+    p.sub{margin:.25rem 0 0; opacity:.9;}
+    /* hamburger */
+    .menu-ctrl{position:absolute; left:14px; top:14px;}
+    .hamburger{width:40px; height:40px; border:0; background:#fff3; border-radius:50%; display:grid; place-items:center; cursor:pointer;}
+    .hamburger span{display:block; width:20px; height:2px; background:#fff; margin:3px 0; border-radius:2px;}
+    .dropdown{position:absolute; top:48px; left:0; background:#fff; color:#222; min-width:220px; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:.5rem; display:none; z-index:10;}
+    .dropdown a{display:block; padding:.65rem .8rem; border-radius:8px; color:#222; text-decoration:none; font-weight:600;}
+    .dropdown a:hover{background:#e6f0ff; color:#0b3fad;}
+    .menu-ctrl:hover .dropdown, .menu-ctrl.open .dropdown{display:block;}
+
+    main{max-width:1000px; margin:0 auto; padding:2rem 1rem; flex:1;}
+    .card{background:#fff; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.08); padding:1.25rem;}
+    .about{display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center;}
+    .portrait{
+      width:100%; max-width:280px; border-radius:16px; object-fit:cover;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+    }
+    @media (max-width:760px){
+      .about{grid-template-columns:1fr}
+      .portrait{max-width:100%; margin:0 auto 8px; display:block;}
+    }
+    .lead{font-size:1.05rem; line-height:1.6;}
+    footer{background:#333; color:#fff; text-align:center; padding:1rem; font-size:.92rem; margin-top:auto;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-ctrl" id="menuCtrl">
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="dropdown">
+        <a href="./index.html">🏠 Strona główna</a>
+        <a href="./notatki.html">📘 Notatki</a>
+        <a href="./prace.html">📝 Prace domowe</a>
+      </div>
+    </div>
+    <h1>👤 O mnie</h1>
+    <p class="sub">Poznaj mnie zanim zaczniemy lekcje.</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="about">
+        <!-- PODMIEŃ SRC NA NAZWĘ SWOJEGO PLIKU, np. filip.png -->
+        <img class="portrait" src="MATLINGO%20FILIP%20(1).png" alt="Filip Poznański – MatLingo">
+        <div>
+          <p class="lead">
+            Nazywam się <strong>Filip Poznański</strong>. Od 4 lat pomagam uczniom zrozumieć matematykę – od podstawówki po maturę.
+            Kończę kierunek studiów <strong>Inżynierię i Analizę Danych</strong>. Pracuję indywidualnie, z materiałami i w tempie dopasowanym do ucznia.
+          </p>
+          <p>Na zajęciach stawiam na jasne tłumaczenia, ćwiczenia dobrane do poziomu i regularny feedback dla ucznia i rodzica.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 MatLingo – Filip Poznański. Wszelkie prawa zastrzeżone.</footer>
+
+  <script>
+    const ctrl = document.getElementById('menuCtrl');
+    ctrl.querySelector('.hamburger').addEventListener('click', e => { e.stopPropagation(); ctrl.classList.toggle('open'); });
+    document.addEventListener('click', () => ctrl.classList.remove('open'));
+  </script>
+</body>
+</html>
