@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Matlingo – Korepetycje z matematyki</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand:#0052cc; --ink:#333; --bg:#f4f4f4; }
+    * { box-sizing:border-box; }
+    body{ margin:0; font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial,sans-serif; color:var(--ink); background:var(--bg);}
+    header{ position:relative; background:var(--brand); color:#fff; padding:2rem 1rem; text-align:center; }
+    header h1{ margin:.25rem 0 0; font-size:2.1rem;}
+    header p{ margin:.25rem 0 0; opacity:.9;}
+    img.logo{ max-width:140px; margin:0 auto .5rem; display:block;}
+
+    /* hamburger + dropdown */
+    .menu-ctrl{ position:absolute; left:14px; top:14px; }
+    .hamburger{ width:40px; height:40px; border:0; background:#fff3; border-radius:50%; display:grid; place-items:center; cursor:pointer;}
+    .hamburger span{ display:block; width:20px; height:2px; background:#fff; margin:3px 0; border-radius:2px;}
+    .dropdown{ position:absolute; top:48px; left:0; background:#fff; color:#222; min-width:200px; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:.5rem; display:none; z-index:10;}
+    .dropdown a{ display:block; padding:.65rem .8rem; border-radius:8px; color:#222; text-decoration:none; font-weight:600;}
+    .dropdown a:hover{ background:#e6f0ff; color:#0b3fad;}
+    .menu-ctrl:hover .dropdown{ display:block; }
+    .menu-ctrl.open .dropdown{ display:block; } /* klik na mobile */
+
+    section{ max-width:900px; margin:0 auto; padding:2rem 1rem;}
+    .section-title{ color:var(--brand); font-size:1.6rem; margin:0 0 1rem;}
+    .offer{ background:#fff; padding:1.25rem; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.08); margin-bottom:1.5rem;}
+    ul{ padding-left:1.1rem; margin:.25rem 0; }
+    .cennik{ background:#e6f0ff; border-radius:12px; padding:1rem; margin-top:1rem;}
+    input,textarea{ width:100%; padding:.6rem .7rem; border:1px solid #d6d6d6; border-radius:8px; font:inherit;}
+    button.primary{ margin-top:.6rem; padding:.7rem 1.2rem; border:0; border-radius:8px; background:var(--brand); color:#fff; cursor:pointer;}
+    button.primary:hover{ filter:brightness(.95);}
+    footer{ background:#333; color:#fff; text-align:center; padding:1rem; font-size:.92rem;}
+
+    /* ---- FEATURES (kafelki) ---- */
+    .features{ background:#fff; padding:2rem 1rem; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.08); margin-bottom:1.5rem; }
+    .features h2{ text-align:center; margin:0 0 1.2rem; color:var(--ink); }
+    .features-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:18px; }
+    .feature{ text-align:center; padding:1rem .75rem; }
+    .feat-icon{
+      width:56px; height:56px; margin:0 auto 10px; border-radius:50%;
+      display:grid; place-items:center; color:#fff; font-size:22px;
+      background: linear-gradient(135deg, #7b5cff, #4dd2ff);
+      box-shadow:0 8px 20px rgba(0,0,0,.12);
+    }
+    .feature h3{ margin:.2rem 0 .35rem; font-size:1.05rem; }
+    .feature p{ margin:0; color:#555; font-size:.95rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- hamburger -->
+    <div class="menu-ctrl" id="menuCtrl">
+      <button class="hamburger" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="dropdown" aria-label="Menu">
+        <a href="notatki.html">📘 Notatki</a>
+        <a href="prace.html">📝 Prace domowe</a>
+        <a href="./o-mnie.html">👤 O mnie</a>
+      </div>
+    </div>
+
+    <img src="matlingo.png" alt="Logo MatLingo" class="logo">
+    <h1>Matlingo – Korepetycje z matematyki</h1>
+    <p>Skutecznie. Na luzie. Zrozumiale.</p>
+  </header>
+
+  <section>
+    <div class="offer">
+      <h2 class="section-title">Oferta</h2>
+      <ul>
+        <li>Zajęcia indywidualne online lub stacjonarnie (Lublin)</li>
+        <li>Przygotowanie do egzaminu ósmoklasisty i matury podstawowej</li>
+        <li>Tematy bieżące realizowane w szkole</li>
+        <li>Małe grupy (2 osoby)</li>
+      </ul>
+      <div class="cennik">
+        <strong>Cennik:</strong>
+        <ul>
+          <li>90 zł / h – zajęcia bieżące, egzamin ósmoklasisty, matura podstawowa</li>
+          <li>170 zł / h – zajęcia w duecie (2 osoby)</li>
+          <li>Pierwsza lekcja próbna: 60 zł / h</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NOWA SEKCJA: co zyskasz -->
+    <div class="features">
+      <h2>Sprawdź, co zyskasz!</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feat-icon">🎯</div>
+          <h3>Wyniki, nie przypadek</h3>
+          <p>Uczniowie regularnie podnoszą wyniki – od E8 po maturę podstawową.</p>
+        </div>
+        <div class="feature">
+          <div class="feat-icon">🧭</div>
+          <h3>Plan dopasowany do Ciebie</h3>
+          <p>Zajęcia dopasowane do Twojego poziomu, celu i terminu egzaminu.</p>
+        </div>
+        <div class="feature">
+          <div class="feat-icon">💻</div>
+          <h3>Uczysz się gdzie chcesz</h3>
+          <p>Online lub stacjonarnie w Lublinie – tak jak Ci wygodnie.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="offer">
+      <h2 class="section-title">Kontakt</h2>
+      <p><strong>Email:</strong> matlingo@o2.pl</p>
+      <p><strong>Telefon:</strong> +48 667 602 596</p>
+      <p><strong>Lokalizacja:</strong> Lublin / online</p>
+    </div>
+
+    <div class="offer">
+      <h2 class="section-title">Dodaj opinię</h2>
+      <!-- Formspree: Twój ID jest już wstawiony -->
+      <form action="https://formspree.io/f/mvgqjojp" method="POST">
+        <label for="name">Imię</label>
+        <input id="name" name="name" type="text" required>
+        <label for="opinia">Twoja opinia</label>
+        <textarea id="opinia" name="opinia" rows="5" required></textarea>
+        <button class="primary" type="submit">Wyślij opinię</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Matlingo – Filip Poznański. Wszelkie prawa zastrzeżone.
+  </footer>
+
+  <script>
+    // wsparcie kliknięcia (mobile) dla hamburgera
+    const ctrl = document.getElementById('menuCtrl');
+    ctrl.querySelector('.hamburger').addEventListener('click', (e) => {
+      e.stopPropagation();
+      ctrl.classList.toggle('open');
+    });
+    document.addEventListener('click', () => ctrl.classList.remove('open'));
+  </script>
+</body>
+</html>

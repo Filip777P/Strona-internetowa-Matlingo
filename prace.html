@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prace domowe – MatLingo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand:#0052cc; --ink:#333; --bg:#f4f4f4; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+      color:var(--ink); background:var(--bg);
+      min-height:100vh; display:flex; flex-direction:column;
+    }
+    header{position:relative; background:var(--brand); color:#fff; padding:2rem 1rem; text-align:center;}
+    h1{margin:.25rem 0 0; font-size:2rem;}
+    p.sub{margin:.25rem 0 0; opacity:.9;}
+    .menu-ctrl{position:absolute; left:14px; top:14px;}
+    .hamburger{width:40px; height:40px; border:0; background:#fff3; border-radius:50%; display:grid; place-items:center; cursor:pointer;}
+    .hamburger span{display:block; width:20px; height:2px; background:#fff; margin:3px 0; border-radius:2px;}
+    .dropdown{position:absolute; top:48px; left:0; background:#fff; color:#222; min-width:220px; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:.5rem; display:none; z-index:10;}
+    .dropdown a{display:block; padding:.65rem .8rem; border-radius:8px; color:#222; text-decoration:none; font-weight:600;}
+    .dropdown a:hover{background:#e6f0ff; color:#0b3fad;}
+    .menu-ctrl:hover .dropdown, .menu-ctrl.open .dropdown{display:block;}
+
+    main{max-width:1000px; margin:0 auto; padding:2rem 1rem; flex:1;}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px;}
+    .card{background:#fff; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.08); padding:1rem;}
+    .card h3{margin:.2rem 0 .5rem;}
+    .btn{display:inline-block; text-decoration:none; border:0; border-radius:8px; padding:.6rem .85rem; background:var(--brand); color:#fff; font-weight:600;}
+    .btn:hover{filter:brightness(.95);}
+    footer{background:#333; color:#fff; text-align:center; padding:1rem; font-size:.92rem; margin-top:auto;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-ctrl" id="menuCtrl">
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="dropdown">
+        <a href="./index.html">🏠 Strona główna</a>
+        <a href="./notatki.html">📘 Notatki</a>
+        <a href="./prace.html">📝 Prace domowe</a>
+        <a href="./o-mnie.html">👤 O mnie</a>
+      </div>
+    </div>
+    <h1>📝 Prace domowe</h1>
+    <p class="sub">Zestawy zadań do pobrania.</p>
+  </header>
+
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>&copy; 2025 Matlingo – Filip Poznański. Wszelkie prawa zastrzeżone.</footer>
+
+  <script>
+    const isHttp = location.protocol.startsWith('http');
+
+    const PRACE_FALLBACK = [
+      { title:"Procenty – zadania tekstowe", url:"pdf/procenty-zadania.pdf" },
+      { title:"Równania liniowe – zestaw 1", url:"pdf/rownania-liniowe-z1.pdf" },
+      { title:"Pierwiastki i potęgi – powtórka", url:"pdf/pierwiastki-potegi.pdf" }
+    ];
+
+    async function loadSets(){
+      if(!isHttp) return PRACE_FALLBACK;
+      try{
+        const r = await fetch('./prace.json', {cache:'no-store'});
+        if(r.ok){ const data = await r.json(); if(Array.isArray(data)) return data; }
+      }catch(_){}
+      return PRACE_FALLBACK;
+    }
+
+    function render(list){
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      list.forEach(s=>{
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `<h3>${escapeHtml(s.title)}</h3>
+                        <a class="btn" href="${escapeAttr(s.url)}" target="_blank" rel="noopener">Pobierz PDF</a>`;
+        grid.appendChild(el);
+      });
+    }
+
+    function escapeHtml(s=""){
+      return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function escapeAttr(s=""){ return s.replace(/"/g,"&quot;"); }
+
+    // hamburger (mobile)
+    const ctrl = document.getElementById('menuCtrl');
+    ctrl.querySelector('.hamburger').addEventListener('click', e => { e.stopPropagation(); ctrl.classList.toggle('open'); });
+    document.addEventListener('click', () => ctrl.classList.remove('open'));
+
+    (async()=>{ render(await loadSets()); })();
+  </script>
+</body>
+</html>
